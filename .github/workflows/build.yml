@@ -14,12 +14,14 @@ jobs:
       - name: Unzip project
         run: unzip -q HorrorStalkerMod.zip
 
-      - name: Patch build.gradle (working Forge plugin + version)
+      - name: Patch project (working Forge plugin, version, method name)
         run: |
+          sed -i 's/setUnlocalizedName/setTranslationKey/' HorrorStalkerMod/src/main/java/com/horrormod/item/*.java
           sed -i '/jcenter()/d' HorrorStalkerMod/build.gradle
           sed -i 's#net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT#com.anatawa12.forge:ForgeGradle:2.3-1.0.8#' HorrorStalkerMod/build.gradle
           sed -i 's#1.12.2-14.23.5.2860#1.12.2-14.23.5.2847#' HorrorStalkerMod/build.gradle
           grep -n "ForgeGradle\|version = \"1.12" HorrorStalkerMod/build.gradle
+          grep -rn "setTranslationKey" HorrorStalkerMod/src/main/java
 
       - name: Set up JDK 8
         uses: actions/setup-java@v4
